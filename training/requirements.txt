@@ -1,0 +1,13 @@
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+optuna>=4,<5
+xgboost>=2.1,<4
+lightgbm>=4.5,<5
+catboost>=1.2,<2
+torch>=2.5,<3
+torch-geometric>=2.6,<3
+mlflow>=2.18,<4
+shap>=0.46,<1
+jupyterlab>=4,<5
+matplotlib>=3.9,<4
