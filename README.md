@@ -1,8 +1,18 @@
 # SENTRIQ
-Financial crime intelligence research prototype. Synthetic data only. Risk scores are heuristic investigation indicators, not fraud probabilities. No production AML decisions.
+Financial crime intelligence research prototype, built with Flask and vanilla JavaScript. Synthetic data by default. Scores combine robust relative volume anomaly and activity heuristics; they are not fraud probabilities.
 
-## Run
-`npm install` then `npm run dev`. Deploy on Vercel using the Next.js preset, no environment variables required.
+## Local run
+```sh
+pip install -r requirements.txt
+flask --app app run
+```
+Open http://localhost:5000.
+
+## Vercel
+Import this repository, choose Flask framework, root directory `./`, leave build and install commands at defaults. No environment variables needed. Health endpoint: `/api/health`.
+
+## CSV
+Header: `id,from,to,amount,time`. Unique transaction IDs, positive finite amounts, ISO timestamps. Up to 10,000 rows and 2 MB request size. Amounts are assumed to be ZAR. Imports are processed on the server and held in browser memory for the session; no persistent storage. Use synthetic or authorised non-sensitive data only.
 
 ## Scope
-Interactive transaction monitoring, account network, explainable rule-based risk ranking, CSV import/export. Temporal GNN, authentication, persistence and validated models are future work.
+Account network, transaction ledger, CSV import/export, risk evidence. No authentication, trained GNN, production AML decisions or persistent database. Deployment and browser tests remain to be completed.
