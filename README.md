@@ -16,3 +16,6 @@ Header: `id,from,to,amount,time`. Unique transaction IDs, positive finite amount
 
 ## Scope
 Account network, transaction ledger, CSV import/export, risk evidence. No authentication, trained GNN, production AML decisions or persistent database. Deployment and browser tests remain to be completed.
+
+## Enterprise console
+Twelve workspaces: overview, transactions, directed network, flows, account profiles, AML indicators, risk evidence, local cases, model status, reporting, data management and settings. Network search is bounded to 45 displayed accounts and two hops. Triangle detection is bounded and structural, not temporal fund tracing. Cases use browser localStorage, not a shared database. No trained neural model. No confidential data. Browser and deployment validation pending.
