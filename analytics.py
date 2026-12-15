@@ -1,3 +1,4 @@
+from intelligence import temporal, graph_metrics
 from collections import defaultdict, deque
 
 def enrich(data):
@@ -29,4 +30,4 @@ def enrich(data):
     for a,b,c in sorted(triangles):
         alerts.append(dict(account=a,kind='Directed triangle',count=3,evidence=[a,b,c,a]))
     data.update(edges=list(edges.values()),daily=[dict(date=k,**v) for k,v in sorted(daily.items())],alerts=alerts,cycle_search_truncated=truncated)
-    return data
+    return graph_metrics(temporal(data))
