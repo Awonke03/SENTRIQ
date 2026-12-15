@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify, render_template, Response
 from analytics import enrich
+from ml_inference import attach
 import csv, io, random, math, statistics
 from datetime import datetime, timedelta, timezone
 app = Flask(__name__)
@@ -31,7 +32,7 @@ def analyse(rows):
     return dict(accounts=sorted(accounts.values(),key=lambda a:-a['risk']),transactions=rows,total=sum(t['amount'] for t in rows))
 
 @app.get('/api/demo')
-def get_demo(): return jsonify(enrich(analyse(demo())))
+def get_demo(): return jsonify(attach(enrich(analyse(demo()))))
 
 @app.get('/api/health')
 def health(): return jsonify(status='ok')
@@ -53,7 +54,7 @@ def import_csv():
             seen.add(r['id']); time=datetime.fromisoformat(r['time'].replace('Z','+00:00')).isoformat()
             rows.append(dict(id=r['id'],sender=r['from'],receiver=r['to'],amount=amount,time=time))
         if not rows: raise ValueError('CSV is empty.')
-        return jsonify(enrich(analyse(rows)))
+        return jsonify(attach(enrich(analyse(rows))))
     except (ValueError,TypeError,KeyError,UnicodeError,csv.Error) as e: return jsonify(error=str(e)),400
 
 @app.get('/')
